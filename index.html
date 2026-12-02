@@ -60,14 +60,37 @@ input:focus,select:focus,textarea:focus{border-color:#818cf8!important}
     }
     </script>
       <meta name="robots" content="noindex, follow">
+<style id="next-five-review-style">
+input[type="number"],select,button{min-height:44px;box-sizing:border-box}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039091592734005" crossorigin="anonymous"></script>
+<style id="tabutility-manual-ad-style">
+  .tabutility-manual-ad{box-sizing:border-box;position:static;width:calc(100% - 32px);max-width:860px;min-height:300px;margin:32px auto;padding:12px 0 16px;border-top:1px solid #94a3b844;border-bottom:1px solid #94a3b844;text-align:center;clear:both}
+  .tabutility-manual-ad-label{display:block;margin:0 0 12px;font:12px/1.5 system-ui,sans-serif;letter-spacing:.04em;opacity:.75}
+</style>
 </head>
 <body style="margin:0;background:#f8faff;font-family:'Segoe UI',Arial,sans-serif">
 <div id="root"></div>
+<!-- TABUTILITY MANUAL AD START -->
+<aside id="tabutility-manual-ad" class="tabutility-manual-ad" aria-label="Advertisement">
+  <span class="tabutility-manual-ad-label">Advertisement</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-7039091592734005"
+       data-ad-slot="1870807131"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</aside>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!-- TABUTILITY MANUAL AD END -->
+
 <script type="text/babel">
 //<![CDATA[
 const { useState } = React;
-function fmt(n){return '$'+Math.abs(Math.round(n)).toLocaleString();}
-function fmtPct(n){return (n>=0?'+':'')+n.toFixed(2)+'%';}
+function fmt(n){return Number.isFinite(n)?(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString():'—';}
+function fmtPct(n){return Number.isFinite(n)?(n>=0?'+':'')+n.toFixed(2)+'%':'Not defined';}
 
 function App() {
   const [initial, setInitial] = useState(10000);
@@ -75,15 +98,16 @@ function App() {
   const [years, setYears] = useState(3);
   const [fees, setFees] = useState(0);
 
-  const inv = Number(initial)||0;
-  const fin = Number(final)||0;
-  const yrs = Number(years)||1;
-  const fee = Number(fees)||0;
+  const inv = Number(initial);
+  const fin = Number(final);
+  const yrs = Number(years);
+  const fee = Number(fees);
+  const validAmounts = [inv,fin,fee].every(Number.isFinite) && inv > 0 && fin >= 0 && fee >= 0;
 
-  const netFinal = fin - fee;
+  const netFinal = validAmounts ? fin - fee : NaN;
   const profit = netFinal - inv;
-  const roi = inv > 0 ? (profit / inv * 100) : 0;
-  const annualised = inv > 0 && yrs > 0 ? (Math.pow(netFinal/inv, 1/yrs)-1)*100 : 0;
+  const roi = validAmounts ? profit / inv * 100 : NaN;
+  const annualised = validAmounts && Number.isFinite(yrs) && yrs > 0 && netFinal >= 0 ? (Math.pow(netFinal/inv, 1/yrs)-1)*100 : NaN;
   const positive = profit >= 0;
 
   return (
@@ -128,7 +152,7 @@ function App() {
             ['Final Value (before fees)', fmt(fin)],
             ['Fees / Transaction Costs', fee > 0 ? '-'+fmt(fee) : '$0'],
             ['Net Final Value', fmt(netFinal)],
-            ['Net Profit / Loss', (positive?'+':'-')+fmt(profit)],
+            ['Net Profit / Loss', (positive?'+':'')+fmt(profit)],
             ['Total ROI', fmtPct(roi)],
             ['Annualised Return (CAGR)', fmtPct(annualised)+' / yr'],
           ].map(([l,v])=>(
@@ -139,7 +163,7 @@ function App() {
           ))}
         </div>
         <div style={{background:'#ecfeff',borderRadius:12,padding:16,marginTop:16,fontSize:13,color:'#0e7490',lineHeight:1.6}}>
-          <strong>CAGR</strong> (Compound Annual Growth Rate) is the annualised ROI — useful when comparing investments held for different time periods.
+          <strong>CAGR</strong> assumes one initial investment and one final value, with fees deducted at the end; it excludes interim cash flows, tax and inflation. Enter a positive initial investment and period, with non-negative final value and fees. Annualised return is not defined for a negative net final value.
         </div>
       </div>
     </div>
@@ -299,7 +323,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </script>
 <footer style="background:#1a1a2e;margin-top:48px;padding:28px 24px;text-align:center;font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:13px;color:#94a3b8;line-height:1.8">
 <div style="font-weight:700;color:#fff;font-size:15px">⚡ Tabutility</div>
-<div>Free, private, browser-based tools. No sign-up, no tracking.</div>
+<div>Free, browser-based tools. No sign-up. Advertising and analytics are explained in our privacy policy.</div>
 <div style="margin-top:6px"><a href="https://tabutility.com" style="color:#818cf8;font-weight:600;text-decoration:none">All Tools</a> · <a href="https://tabutility.com/blog/" style="color:#94a3b8;text-decoration:none">Blog</a> · <a href="https://tabutility.com/about/" style="color:#94a3b8;text-decoration:none">About</a> · <a href="https://tabutility.com/privacy-policy/" style="color:#94a3b8;text-decoration:none">Privacy</a> · <a href="https://tabutility.com/contact/" style="color:#94a3b8;text-decoration:none">Contact</a></div>
 <div style="margin-top:6px;color:#64748b">© 2026 Tabutility</div>
 </footer>
