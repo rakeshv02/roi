@@ -68,6 +68,11 @@ input[type="number"],select,button{min-height:44px;box-sizing:border-box}
   .tabutility-manual-ad{box-sizing:border-box;position:static;width:calc(100% - 32px);max-width:860px;min-height:300px;margin:32px auto;padding:12px 0 16px;border-top:1px solid #94a3b844;border-bottom:1px solid #94a3b844;text-align:center;clear:both}
   .tabutility-manual-ad-label{display:block;margin:0 0 12px;font:12px/1.5 system-ui,sans-serif;letter-spacing:.04em;opacity:.75}
 </style>
+<style id="tabutility-top-ad-style">
+  .tabutility-top-ad{box-sizing:border-box;position:static;width:calc(100% - 32px);max-width:860px;min-height:130px;margin:24px auto 32px;padding:8px 0 12px;border-bottom:1px solid #94a3b844;text-align:center;clear:both}
+  .tabutility-top-ad .adsbygoogle{display:block;width:100%;height:90px}
+  .tabutility-top-ad .tabutility-manual-ad-label{margin-bottom:8px}
+</style>
 </head>
 <body style="margin:0;background:#f8faff;font-family:'Segoe UI',Arial,sans-serif">
 <div id="root"></div>
@@ -116,6 +121,24 @@ function App() {
         <span style={{color:'#fff',fontWeight:700,fontSize:15}}>⚡ Tabutility</span>
         <a href="https://tabutility.com" style={{color:'#a5b4fc',textDecoration:'none',fontSize:14}}>← All Tools</a>
       </nav>
+{/* TABUTILITY TOP AD START */}
+<aside id="tabutility-top-ad" className="tabutility-top-ad" aria-label="Advertisement">
+  <span className="tabutility-manual-ad-label">Advertisement</span>
+  <ins className="adsbygoogle" style={{display:'block',width:'100%',height:90}}
+       data-ad-client="ca-pub-7039091592734005" data-ad-slot="1870807131"
+       data-ad-format="horizontal" data-full-width-responsive="true"
+       ref={node => {
+         if (!node || node.dataset.manualAdQueued) return;
+         node.dataset.manualAdQueued = 'true';
+         setTimeout(() => {
+           if (!node.isConnected || node.hasAttribute('data-adsbygoogle-status')) return;
+           try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+           catch (error) { console.warn('Top advertisement could not initialize', error); }
+         }, 0);
+       }} />
+</aside>
+{/* TABUTILITY TOP AD END */}
+
       <div style={{background:'linear-gradient(135deg,#0891b2,#0e7490)',padding:'28px 20px',textAlign:'center',color:'#fff'}}>
         <div style={{fontSize:36,marginBottom:8}}>📈</div>
         <h1 style={{margin:'0 0 6px',fontSize:22,fontWeight:900}}>ROI Calculator</h1>
